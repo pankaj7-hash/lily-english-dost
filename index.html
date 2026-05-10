@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07071A">
+<title>Lily - English Dost</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#07071A;--s1:#10102A;
+  --pk:#FF4DA6;--bl:#4DA6FF;--gd:#FFD700;--gr:#3DFFB0;--pu:#B44DFF;
+  --tx:#F0F0FF;--dm:#7777AA;
+  --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Nunito',sans-serif;color:var(--tx);}
+body{display:flex;flex-direction:column;height:100dvh;}
+.sf{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.st{position:absolute;border-radius:50%;background:white;animation:tw var(--d) ease-in-out infinite;}
+@keyframes tw{0%,100%{opacity:var(--a)}50%{opacity:var(--b);transform:scale(1.5)}}
+/* SETUP */
+.setup{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at 30% 10%,#1A0830,#07071A 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
+.setup.hidden{display:none;}
+.sd{margin-bottom:10px;animation:flt 3s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,77,166,0.5));}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sc{background:rgba(16,16,42,0.97);border:1px solid rgba(255,77,166,0.2);border-radius:24px;padding:18px 16px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:11px;}
+.st2{font-family:'Baloo 2',cursive;font-size:21px;font-weight:800;text-align:center;background:linear-gradient(135deg,var(--gd),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ss{font-size:12px;color:var(--dm);text-align:center;line-height:1.5;font-weight:700;}
+.ptabs{display:flex;gap:7px;}
+.ptab{flex:1;padding:9px 4px;border-radius:11px;border:1px solid rgba(255,77,166,0.2);background:rgba(255,255,255,0.02);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:var(--dm);cursor:pointer;text-align:center;transition:all 0.2s;line-height:1.3;touch-action:manipulation;}
+.ptab.active{background:rgba(255,77,166,0.12);border-color:var(--pk);color:var(--tx);}
+.ptab:active{transform:scale(0.97);}
+.ppanel{display:none;flex-direction:column;gap:8px;}
+.ppanel.active{display:flex;}
+.ssteps{background:rgba(255,255,255,0.03);border-radius:11px;padding:10px 12px;border:1px solid rgba(255,255,255,0.05);display:flex;flex-direction:column;gap:6px;}
+.sstep{display:flex;align-items:flex-start;gap:7px;font-size:11px;font-weight:700;color:#999;line-height:1.4;}
+.sn{background:linear-gradient(135deg,var(--gd),var(--pk));color:#07071A;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;margin-top:1px;}
+.slnk{color:var(--pk);font-weight:800;}
+.fbadge{display:inline-block;background:rgba(61,255,176,0.1);color:var(--gr);border:1px solid rgba(61,255,176,0.3);border-radius:5px;padding:1px 5px;font-size:9px;font-weight:800;margin-left:2px;}
+.ki{width:100%;height:44px;border:1px solid rgba(255,77,166,0.25);border-radius:11px;padding:0 12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--tx);background:rgba(255,255,255,0.04);outline:none;-webkit-appearance:none;}
+.ki:focus{border-color:var(--pk);box-shadow:0 0 14px rgba(255,77,166,0.15);}
+.ki::placeholder{color:rgba(255,255,255,0.18);font-weight:400;font-size:12px;}
+.ke{font-size:11px;color:#FF6B6B;font-weight:700;text-align:center;display:none;}
+.ke.show{display:block;}
+.gb{width:100%;height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--gd),var(--pk));color:#07071A;font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 0 24px rgba(255,77,166,0.35);touch-action:manipulation;}
+.gb:active{transform:scale(0.97);}
+.snt{font-size:10px;color:rgba(255,255,255,0.2);text-align:center;font-weight:700;}
+/* MIC MODAL */
+.mm{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;}
+.mm.hidden{display:none;}
+.mmc{background:linear-gradient(145deg,#181838,#10102A);border:1px solid rgba(77,166,255,0.3);border-radius:20px;padding:24px 18px;max-width:320px;width:100%;text-align:center;display:flex;flex-direction:column;gap:11px;}
+.mmico{font-size:48px;}
+.mmtit{font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;color:var(--bl);}
+.mmtxt{font-size:12px;color:var(--dm);font-weight:700;line-height:1.5;}
+.mmsteps{background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px;}
+.mmstep{font-size:11px;font-weight:700;color:#999;}
+.mmbtn{height:44px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--bl),var(--pu));color:white;font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.mmcl{font-size:11px;color:rgba(255,255,255,0.25);font-weight:700;cursor:pointer;text-decoration:underline;}
+/* TOP BAR */
+.topbar{flex-shrink:0;padding:10px 16px;padding-top:calc(10px + var(--st));display:flex;align-items:center;gap:10px;z-index:10;}
+.tt{flex:1;}
+.tt h1{font-family:'Baloo 2',cursive;font-size:16px;font-weight:800;background:linear-gradient(135deg,var(--gd),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.tt p{font-size:10px;color:var(--dm);font-weight:700;}
+.xpp{background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);color:var(--gd);border-radius:9px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap;}
+.pch{background:rgba(255,255,255,0.05);border-radius:7px;padding:3px 6px;font-size:9px;font-weight:800;color:var(--dm);cursor:pointer;border:1px solid rgba(255,255,255,0.08);font-family:'Nunito',sans-serif;touch-action:manipulation;}
+/* STAGE */
+.stage{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:2px 16px 0;position:relative;z-index:5;}
+.rwrap{position:relative;display:flex;align-items:center;justify-content:center;width:220px;height:220px;}
+/* RINGS */
+.ring{position:absolute;border-radius:50%;border:2px solid transparent;}
+.r1{width:162px;height:162px;}.r2{width:188px;height:188px;}.r3{width:214px;height:214px;}
+.r1.idle,.r2.idle,.r3.idle{animation:ri 4s ease-in-out infinite;}
+.r2.idle{animation-delay:.6s;}.r3.idle{animation-delay:1.2s;}
+@keyframes ri{0%,100%{border-color:rgba(255,77,166,0.1);transform:scale(1)}50%{border-color:rgba(255,77,166,0.22);transform:scale(1.02)}}
+.r1.spk{border-color:var(--pk);box-shadow:0 0 16px rgba(255,77,166,0.5);animation:rs1 .5s ease-in-out infinite alternate;}
+.r2.spk{border-color:var(--bl);box-shadow:0 0 24px rgba(77,166,255,0.25);animation:rs2 .5s ease-in-out infinite alternate;animation-delay:.1s;}
+.r3.spk{border-color:var(--gd);box-shadow:0 0 32px rgba(255,215,0,0.1);animation:rs3 .5s ease-in-out infinite alternate;animation-delay:.2s;}
+@keyframes rs1{from{transform:scale(.93)}to{transform:scale(1.07)}}
+@keyframes rs2{from{transform:scale(.95)}to{transform:scale(1.05)}}
+@keyframes rs3{from{transform:scale(.97)}to{transform:scale(1.04)}}
+.r1.lis{border-color:var(--gr);box-shadow:0 0 20px rgba(61,255,176,0.5);animation:rl .35s ease-in-out infinite alternate;}
+.r2.lis{border-color:rgba(61,255,176,.6);animation:rl .35s ease-in-out infinite alternate;animation-delay:.12s;}
+.r3.lis{border-color:rgba(61,255,176,.3);animation:rl .35s ease-in-out infinite alternate;animation-delay:.24s;}
+@keyframes rl{from{transform:scale(.93)}to{transform:scale(1.1)}}
+.r1.thk{border-color:var(--gd);animation:rt 1s ease-in-out infinite;}
+.r2.thk{border-color:rgba(255,215,0,.5);animation:rt 1s ease-in-out infinite;animation-delay:.2s;}
+.r3.thk{border-color:rgba(180,77,255,.4);animation:rt 1s ease-in-out infinite;animation-delay:.4s;}
+@keyframes rt{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+.dglow{position:absolute;width:140px;height:140px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,77,166,0.16),transparent 70%);animation:gp 3s ease-in-out infinite;}
+@keyframes gp{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+/* DOLL */
+#lily{position:relative;z-index:2;width:142px;height:172px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,77,166,0.3)) drop-shadow(0 4px 12px rgba(0,0,0,0.6));}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#br{animation:breathe 3s ease-in-out infinite;transform-origin:71px 165px;}
+@keyframes dsway{0%,100%{transform:skewX(0deg)}35%{transform:skewX(1.2deg)}70%{transform:skewX(-1.2deg)}}
+#dg{animation:dsway 3s ease-in-out infinite;transform-origin:71px 135px;}
+@keyframes htilt{0%,100%{transform:rotate(0deg)}35%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
+#hg{animation:htilt 4s ease-in-out infinite;transform-origin:71px 52px;}
+#hg.nod{animation:hnod .6s ease-in-out infinite;transform-origin:71px 52px;}
+@keyframes hnod{0%,100%{transform:rotate(0deg) translateY(0)}22%{transform:rotate(-6deg) translateY(-3px)}55%{transform:rotate(5deg) translateY(0)}80%{transform:rotate(-3deg) translateY(-2px)}}
+@keyframes eblink{0%,87%,100%{transform:scaleY(1)}93%{transform:scaleY(0.05)}}
+#leg{animation:eblink 4.5s ease-in-out infinite;transform-origin:51px 55px;}
+#reg{animation:eblink 4.5s ease-in-out infinite .15s;transform-origin:91px 55px;}
+@keyframes laidle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(6deg)}}
+@keyframes lawave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-40deg)}75%{transform:rotate(15deg)}}
+#lag{animation:laidle 3s ease-in-out infinite;transform-origin:22px 98px;}
+#lag.wave{animation:lawave .65s ease-in-out infinite;transform-origin:22px 98px;}
+@keyframes raidle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-6deg)}}
+@keyframes rawave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(35deg)}75%{transform:rotate(-12deg)}}
+#rag{animation:raidle 3s ease-in-out infinite .5s;transform-origin:120px 98px;}
+#rag.wave{animation:rawave .65s ease-in-out infinite .1s;transform-origin:120px 98px;}
+@keyframes hwiggle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+@keyframes hwfast{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#lhg{animation:hwiggle 3s ease-in-out infinite;transform-origin:10px 132px;}
+#lhg.wi{animation:hwfast .3s ease-in-out infinite alternate;transform-origin:10px 132px;}
+#rhg{animation:hwiggle 3s ease-in-out infinite .5s;transform-origin:132px 132px;}
+#rhg.wi{animation:hwfast .3s ease-in-out infinite alternate .15s;transform-origin:132px 132px;}
+@keyframes bbounce{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(4deg) scale(1.09)}}
+#bowg{animation:bbounce 2s ease-in-out infinite;transform-origin:71px 14px;}
+@keyframes eswing{0%,100%{transform:rotate(0)}30%{transform:rotate(7deg)}70%{transform:rotate(-7deg)}}
+#ler{animation:eswing 2.5s ease-in-out infinite;transform-origin:32px 62px;}
+#rer{animation:eswing 2.5s ease-in-out infinite .3s;transform-origin:110px 62px;}
+@keyframes bglit{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+#bindg{animation:bglit 2s ease-in-out infinite;}
+@keyframes nshim{0%,100%{opacity:.7}50%{opacity:1}}
+#neckg{animation:nshim 2.5s ease-in-out infinite;}
+@keyframes hshine{0%,100%{opacity:.12}50%{opacity:.28}}
+#hsh{animation:hshine 3s ease-in-out infinite;}
+/* CAPTION */
+.cap-area{flex-shrink:0;padding:0 16px;z-index:5;position:relative;}
+.cap-card{background:rgba(16,16,42,0.92);border:1px solid rgba(255,77,166,0.18);border-radius:16px;padding:10px 14px;min-height:62px;display:flex;flex-direction:column;justify-content:center;transition:all .3s;backdrop-filter:blur(16px);}
+.cap-card.spk{border-color:rgba(255,77,166,.45);box-shadow:0 0 20px rgba(255,77,166,.1);}
+.cap-card.lis{border-color:rgba(61,255,176,.45);box-shadow:0 0 20px rgba(61,255,176,.1);}
+.cap-card.thk{border-color:rgba(255,215,0,.35);box-shadow:0 0 20px rgba(255,215,0,.08);}
+.clbl{font-size:9px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--pk);margin-bottom:3px;}
+.clbl.lis{color:var(--gr);}.clbl.thk{color:var(--gd);}
+#ctxt{font-size:13px;font-weight:700;color:var(--tx);line-height:1.5;}
+.waves{display:flex;align-items:center;gap:3px;height:20px;margin-top:3px;}
+.wb{width:4px;border-radius:2px;background:var(--gr);animation:wba var(--wd,.65s) ease-in-out infinite alternate;}
+@keyframes wba{from{height:3px;opacity:.3}to{height:16px;opacity:1}}
+.tdots{display:flex;gap:5px;margin-top:3px;}
+.td{width:7px;height:7px;border-radius:50%;animation:tda .75s ease-in-out infinite;}
+.td:nth-child(1){background:var(--gd)}.td:nth-child(2){background:var(--pk);animation-delay:.15s}.td:nth-child(3){background:var(--bl);animation-delay:.3s}
+@keyframes tda{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+/* TICKER */
+.tick{flex-shrink:0;padding:3px 16px;overflow:hidden;height:25px;z-index:5;position:relative;}
+.tick-in{display:flex;gap:10px;align-items:center;animation:tscr 22s linear infinite;white-space:nowrap;}
+@keyframes tscr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tw2{font-size:11px;font-weight:800;padding:2px 9px;border-radius:13px;display:inline-block;}
+/* CHAT */
+.chat{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:5px 16px 8px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth;z-index:5;position:relative;}
+.cm{display:flex;gap:7px;animation:ms .25s ease;}
+@keyframes ms{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cm.user{flex-direction:row-reverse;}
+.mav{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px;}
+.mav.lily{background:linear-gradient(135deg,var(--gd),var(--pk));}.mav.kid{background:linear-gradient(135deg,var(--bl),var(--pu));}
+.mtx{max-width:76%;padding:9px 12px;border-radius:13px;font-size:13px;font-weight:700;line-height:1.45;}
+.cm.lily .mtx{background:rgba(255,77,166,.08);border:1px solid rgba(255,77,166,.18);border-radius:4px 13px 13px 13px;color:var(--tx);}
+.cm.user .mtx{background:rgba(77,166,255,.1);border:1px solid rgba(77,166,255,.18);border-radius:13px 4px 13px 13px;color:var(--tx);}
+/* PRAISE POPUP */
+.ppop{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%) scale(0);z-index:500;font-size:50px;pointer-events:none;}
+.ppop.show{animation:ppa 1.4s ease forwards;}
+@keyframes ppa{0%{transform:translate(-50%,-50%) scale(0);opacity:0}25%{transform:translate(-50%,-50%) scale(1.4);opacity:1}70%{transform:translate(-50%,-60%) scale(1.1);opacity:1}100%{transform:translate(-50%,-80%) scale(.8);opacity:0}}
+/* TOPICS */
+.topics{flex-shrink:0;padding:3px 16px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;display:flex;gap:7px;scrollbar-width:none;z-index:5;position:relative;}
+.topics::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,77,166,.22);border-radius:17px;padding:7px 12px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:rgba(255,255,255,.65);cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:all .18s;}
+.chip:active{background:rgba(255,77,166,.18);border-color:var(--pk);color:white;transform:scale(.96);}
+/* BOTTOM */
+.bot{flex-shrink:0;padding:7px 16px;padding-bottom:calc(11px + var(--sb));display:flex;flex-direction:column;gap:7px;z-index:5;position:relative;}
+.micbtn{width:100%;height:56px;border:2px solid rgba(255,77,166,.35);border-radius:17px;background:rgba(255,77,166,.08);color:white;font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 0 20px rgba(255,77,166,.12);transition:all .18s;touch-action:manipulation;}
+.micbtn:active{transform:scale(.98);}
+.micbtn.rec{border-color:var(--gr);background:rgba(61,255,176,.06);animation:rg .7s ease-in-out infinite;}
+@keyframes rg{0%,100%{box-shadow:0 0 16px rgba(61,255,176,.2)}50%{box-shadow:0 0 38px rgba(61,255,176,.5)}}
+.micbtn.dis{border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.25);background:rgba(255,255,255,.02);box-shadow:none;cursor:not-allowed;}
+.trow{display:flex;gap:7px;align-items:center;}
+.tinp{flex:1;height:43px;border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:0 12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--tx);background:rgba(255,255,255,.04);outline:none;-webkit-appearance:none;}
+.tinp:focus{border-color:rgba(255,77,166,.4);}
+.tinp::placeholder{color:rgba(255,255,255,.18);font-weight:400;}
+.sbtn{width:43px;height:43px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--pk),var(--pu));color:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(255,77,166,.35);touch-action:manipulation;flex-shrink:0;}
+.sbtn:active{transform:scale(.92);}
+</style>
+</head>
+<body>
+<div class="sf" id="sf"></div>
+<div class="ppop" id="ppop"></div>
+
+<!-- MIC MODAL -->
+<div class="mm hidden" id="mm">
+  <div class="mmc">
+    <div class="mmico">&#127908;</div>
+    <div class="mmtit">Microphone Allow Karo</div>
+    <div class="mmtxt">Lily ko tumhari awaaz sunni hai! Please microphone allow karo.</div>
+    <div class="mmsteps">
+      <div class="mmstep">1. Neeche button dabao</div>
+      <div class="mmstep">2. Phone pooche to "Allow" dabao</div>
+      <div class="mmstep">3. Lily se baat karo!</div>
+    </div>
+    <button class="mmbtn" onclick="reqMic()">&#127908; Allow &amp; Baat Karo!</button>
+    <div class="mmcl" onclick="closeMM()">Main type karunga/karungi</div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div class="setup" id="setup">
+  <svg class="sd" width="80" height="100" viewBox="0 0 142 172">
+    <path d="M20 104 Q14 148 16 162 L126 162 Q128 148 122 104 Q104 122 71 122 Q38 122 20 104Z" fill="#FF6B9D"/>
+    <path d="M29 116 Q71 130 113 116 Q109 140 71 148 Q33 140 29 116Z" fill="#FF8C00" opacity=".8"/>
+    <rect x="63" y="80" width="16" height="18" rx="8" fill="#E8956D"/>
+    <ellipse cx="71" cy="58" rx="30" ry="32" fill="#E8956D"/>
+    <ellipse cx="71" cy="40" rx="38" ry="36" fill="#1A0A00"/>
+    <path d="M33 42 Q37 14 71 12 Q105 14 109 42" fill="#1A0A00"/>
+    <circle cx="56" cy="18" r="5" fill="#FF8C00"/>
+    <circle cx="71" cy="11" r="5" fill="#FFD700"/>
+    <circle cx="86" cy="18" r="5" fill="#FF8C00"/>
+    <circle cx="71" cy="40" r="4" fill="#FF1493"/>
+    <ellipse cx="53" cy="56" rx="7" ry="8" fill="white"/>
+    <ellipse cx="89" cy="56" rx="7" ry="8" fill="white"/>
+    <circle cx="55" cy="57" r="5" fill="#1A0800"/>
+    <circle cx="87" cy="57" r="5" fill="#1A0800"/>
+    <circle cx="57" cy="55" r="2" fill="white"/>
+    <circle cx="89" cy="55" r="2" fill="white"/>
+    <path d="M59 72 Q71 83 83 72" stroke="#C0407A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="42" cy="66" rx="9" ry="6" fill="#C07060" opacity=".4"/>
+    <ellipse cx="100" cy="66" rx="9" ry="6" fill="#C07060" opacity=".4"/>
+  </svg>
+  <div class="sc">
+    <div class="st2">Namaste! I am Lily!</div>
+    <div class="ss">Choose a totally FREE AI! &#128522;</div>
+    <div class="ptabs">
+      <button class="ptab active" onclick="selP('groq',this)">Groq<br><span style="font-size:9px;color:#3DFFB0;font-weight:900">100% FREE</span></button>
+      <button class="ptab" onclick="selP('openrouter',this)">OpenRouter<br><span style="font-size:9px;color:#3DFFB0;font-weight:900">FREE tier</span></button>
+    </div>
+    <div class="ppanel active" id="pp-groq">
+      <div class="ssteps">
+        <div class="sstep"><div class="sn">1</div><div>Go to <a class="slnk" href="https://console.groq.com" target="_blank">console.groq.com</a> &amp; sign up <span class="fbadge">FREE</span></div></div>
+        <div class="sstep"><div class="sn">2</div><div>Click <b>API Keys</b> then <b>Create API Key</b> &amp; copy</div></div>
+        <div class="sstep"><div class="sn">3</div><div>Paste below &amp; tap Start!</div></div>
+      </div>
+      <input class="ki" id="gkey" type="password" placeholder="Paste Groq key: gsk_..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="ppanel" id="pp-openrouter">
+      <div class="ssteps">
+        <div class="sstep"><div class="sn">1</div><div>Go to <a class="slnk" href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a> <span class="fbadge">FREE</span></div></div>
+        <div class="sstep"><div class="sn">2</div><div>Click <b>Create Key</b> &amp; copy it</div></div>
+        <div class="sstep"><div class="sn">3</div><div>Paste below &amp; tap Start!</div></div>
+      </div>
+      <input class="ki" id="okey" type="password" placeholder="Paste key: sk-or-..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="ke" id="ke">Please paste a valid API key!</div>
+    <button class="gb" onclick="startApp()">Start Learning with Lily!</button>
+    <div class="snt">Key stays only on your phone. Never shared.</div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tt">
+    <h1>Lily - English Dost!</h1>
+    <p>Your Indian English Learning Friend</p>
+  </div>
+  <div style="display:flex;gap:5px;align-items:center">
+    <div class="xpp" id="xpp">0 XP</div>
+    <button class="pch" id="pch" onclick="changeP()">API</button>
+  </div>
+</div>
+
+<!-- STAGE -->
+<div class="stage">
+  <div class="rwrap">
+    <div class="dglow"></div>
+    <div class="ring r1 idle" id="r1"></div>
+    <div class="ring r2 idle" id="r2"></div>
+    <div class="ring r3 idle" id="r3"></div>
+
+    <!-- LILY ANIMATED INDIAN BARBIE DOLL -->
+    <svg id="lily" viewBox="0 0 142 172" xmlns="http://www.w3.org/2000/svg">
+    <g id="br">
+    <g id="dg">
+      <!-- DRESS lehenga -->
+      <path d="M19 104 Q11 152 13 166 L129 166 Q131 152 123 104 Q105 124 71 124 Q37 124 19 104Z" fill="#FF6B9D"/>
+      <path d="M27 116 Q71 132 115 116 Q111 144 71 152 Q31 144 27 116Z" fill="#E0508A" opacity=".8"/>
+      <path d="M17 108 Q71 126 125 108" stroke="#FFD700" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M15 128 Q71 144 127 128" stroke="#FFD700" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M13 148 Q71 162 129 148" stroke="#FFD700" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- embroidery dots -->
+      <circle cx="55" cy="118" r="2.5" fill="#FFD700"/><circle cx="71" cy="114" r="3" fill="#FFD700"/>
+      <circle cx="87" cy="118" r="2.5" fill="#FFD700"/><circle cx="46" cy="128" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="96" cy="128" r="2" fill="#FFD700" opacity=".7"/>
+      <!-- dupatta -->
+      <path d="M19 104 Q4 120 6 144 Q25 130 41 116Z" fill="#7B2FBE" opacity=".7"/>
+      <path d="M123 104 Q138 120 136 144 Q117 130 101 116Z" fill="#7B2FBE" opacity=".7"/>
+      <!-- collar -->
+      <path d="M45 104 Q71 114 97 104" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- shoes -->
+      <ellipse cx="44" cy="167" rx="20" ry="7" fill="#C0407A"/>
+      <ellipse cx="98" cy="167" rx="20" ry="7" fill="#C0407A"/>
+      <ellipse cx="44" cy="165" rx="13" ry="5" fill="#FFD700"/>
+      <ellipse cx="98" cy="165" rx="13" ry="5" fill="#FFD700"/>
+      <circle cx="44" cy="163" r="2.5" fill="#FF6B9D"/>
+      <circle cx="98" cy="163" r="2.5" fill="#FF6B9D"/>
+    </g>
+
+    <!-- BLOUSE top -->
+    <ellipse cx="71" cy="100" rx="22" ry="11" fill="#FF8C00"/>
+    <path d="M49 100 Q71 96 93 100 Q88 111 71 111 Q54 111 49 100Z" fill="#E07000"/>
+
+    <!-- NECK -->
+    <rect x="63" y="80" width="16" height="18" rx="8" fill="#E8956D"/>
+
+    <!-- LEFT ARM -->
+    <g id="lag">
+      <ellipse cx="18" cy="110" rx="11" ry="25" fill="#E8956D" transform="rotate(-15 18 110)"/>
+      <ellipse cx="13" cy="123" rx="8" ry="3.5" fill="#FF8C00" transform="rotate(-15 13 123)"/>
+      <ellipse cx="11" cy="130" rx="7.5" ry="3" fill="none" stroke="#FFD700" stroke-width="2.5" transform="rotate(-15 11 130)"/>
+      <ellipse cx="10" cy="136" rx="7.5" ry="3" fill="none" stroke="#FF6B9D" stroke-width="2" transform="rotate(-15 10 136)"/>
+      <ellipse cx="9" cy="142" rx="7.5" ry="3" fill="none" stroke="#FF8C00" stroke-width="2" transform="rotate(-15 9 142)"/>
+      <g id="lhg">
+        <ellipse cx="8" cy="148" rx="10" ry="9" fill="#E8956D" transform="rotate(-15 8 148)"/>
+        <ellipse cx="2" cy="142" rx="3.5" ry="6" fill="#E8956D" transform="rotate(-30 2 142)"/>
+        <ellipse cx="0" cy="150" rx="3.5" ry="6" fill="#E8956D" transform="rotate(-15 0 150)"/>
+        <ellipse cx="2" cy="158" rx="3.5" ry="5.5" fill="#E8956D" transform="rotate(5 2 158)"/>
+        <circle cx="8" cy="149" r="2" fill="#8B0000" opacity=".4"/>
+      </g>
+    </g>
+
+    <!-- RIGHT ARM -->
+    <g id="rag">
+      <ellipse cx="124" cy="110" rx="11" ry="25" fill="#E8956D" transform="rotate(15 124 110)"/>
+      <ellipse cx="129" cy="123" rx="8" ry="3.5" fill="#FF8C00" transform="rotate(15 129 123)"/>
+      <ellipse cx="131" cy="130" rx="7.5" ry="3" fill="none" stroke="#FFD700" stroke-width="2.5" transform="rotate(15 131 130)"/>
+      <ellipse cx="132" cy="136" rx="7.5" ry="3" fill="none" stroke="#FF6B9D" stroke-width="2" transform="rotate(15 132 136)"/>
+      <ellipse cx="133" cy="142" rx="7.5" ry="3" fill="none" stroke="#FF8C00" stroke-width="2" transform="rotate(15 133 142)"/>
+      <g id="rhg">
+        <ellipse cx="134" cy="148" rx="10" ry="9" fill="#E8956D" transform="rotate(15 134 148)"/>
+        <ellipse cx="140" cy="142" rx="3.5" ry="6" fill="#E8956D" transform="rotate(30 140 142)"/>
+        <ellipse cx="142" cy="150" rx="3.5" ry="6" fill="#E8956D" transform="rotate(15 142 150)"/>
+        <ellipse cx="140" cy="158" rx="3.5" ry="5.5" fill="#E8956D" transform="rotate(-5 140 158)"/>
+        <circle cx="134" cy="149" r="2" fill="#8B0000" opacity=".4"/>
+      </g>
+    </g>
+
+    <!-- HEAD GROUP -->
+    <g id="hg">
+      <!-- hair back -->
+      <ellipse cx="71" cy="40" rx="40" ry="38" fill="#1A0A00"/>
+      <!-- FACE -->
+      <ellipse cx="71" cy="58" rx="31" ry="33" fill="#E8956D"/>
+      <!-- face highlight -->
+      <ellipse cx="65" cy="50" rx="10" ry="8" fill="white" opacity=".06"/>
+      <!-- hair front -->
+      <path d="M31 42 Q35 12 71 10 Q107 12 111 42" fill="#1A0A00"/>
+      <path d="M31 42 Q27 52 29 64" fill="#1A0A00"/>
+      <path d="M111 42 Q115 52 113 64" fill="#1A0A00"/>
+      <!-- hair bun -->
+      <ellipse cx="71" cy="14" rx="17" ry="13" fill="#1A0A00"/>
+      <ellipse cx="71" cy="10" rx="11" ry="8" fill="#2A1200"/>
+      <!-- hair shine -->
+      <ellipse id="hsh" cx="71" cy="32" rx="28" ry="14" fill="white" opacity=".15" transform="rotate(-10 71 32)"/>
+
+      <!-- GAJRA flowers in hair -->
+      <g id="bowg">
+        <circle cx="56" cy="16" r="5.5" fill="#FF8C00"/>
+        <circle cx="56" cy="16" r="3" fill="#FFD700"/>
+        <circle cx="71" cy="9" r="5.5" fill="#FF6B9D"/>
+        <circle cx="71" cy="9" r="3" fill="#FFD700"/>
+        <circle cx="86" cy="16" r="5.5" fill="#FF8C00"/>
+        <circle cx="86" cy="16" r="3" fill="#FFD700"/>
+        <circle cx="63" cy="12" r="3.5" fill="white" opacity=".8"/>
+        <circle cx="79" cy="12" r="3.5" fill="white" opacity=".8"/>
+      </g>
+
+      <!-- maang tikka -->
+      <line x1="71" y1="10" x2="71" y2="37" stroke="#FFD700" stroke-width="1.2" opacity=".9"/>
+      <circle cx="71" cy="10" r="4" fill="#FFD700"/>
+      <line x1="71" y1="16" x2="58" y2="22" stroke="#FFD700" stroke-width=".8" opacity=".6"/>
+      <line x1="71" y1="16" x2="84" y2="22" stroke="#FFD700" stroke-width=".8" opacity=".6"/>
+      <circle cx="58" cy="22" r="1.8" fill="#FFD700"/>
+      <circle cx="84" cy="22" r="1.8" fill="#FFD700"/>
+
+      <!-- BINDI -->
+      <g id="bindg">
+        <circle cx="71" cy="40" r="5" fill="#C0407A"/>
+        <circle cx="71" cy="40" r="3" fill="#FF1493"/>
+        <circle cx="71" cy="40" r="1.2" fill="white" opacity=".7"/>
+      </g>
+
+      <!-- EYEBROWS -->
+      <path id="lbrow" d="M42 44 Q51 40 60 44" stroke="#1A0800" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path id="rbrow" d="M82 44 Q91 40 100 44" stroke="#1A0800" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+      <!-- LEFT EYE big beautiful -->
+      <g id="leg">
+        <ellipse cx="51" cy="55" rx="9.5" ry="10.5" fill="white"/>
+        <circle cx="53" cy="56" r="7.5" fill="#1A0800"/>
+        <circle cx="53" cy="56" r="5" fill="#2A1400"/>
+        <circle cx="55" cy="54" r="3" fill="white"/>
+        <circle cx="53" cy="57" r="1.5" fill="white" opacity=".5"/>
+        <circle cx="48" cy="52" r="1" fill="white" opacity=".35"/>
+        <line x1="43" y1="48" x2="40" y2="43" stroke="#1A0800" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="49" y1="46" x2="48" y2="41" stroke="#1A0800" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="55" y1="46" x2="56" y2="41" stroke="#1A0800" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="60" y1="49" x2="63" y2="45" stroke="#1A0800" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M43 60 Q51 65 59 61" stroke="#1A0800" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+        <circle cx="43" cy="55" r="1.5" fill="#AA1133" opacity=".6"/>
+      </g>
+
+      <!-- RIGHT EYE -->
+      <g id="reg">
+        <ellipse cx="91" cy="55" rx="9.5" ry="10.5" fill="white"/>
+        <circle cx="89" cy="56" r="7.5" fill="#1A0800"/>
+        <circle cx="89" cy="56" r="5" fill="#2A1400"/>
+        <circle cx="91" cy="54" r="3" fill="white"/>
+        <circle cx="90" cy="57" r="1.5" fill="white" opacity=".5"/>
+        <circle cx="94" cy="52" r="1" fill="white" opacity=".35"/>
+        <line x1="99" y1="48" x2="102" y2="43" stroke="#1A0800" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="93" y1="46" x2="94" y2="41" stroke="#1A0800" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="87" y1="46" x2="86" y2="41" stroke="#1A0800" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="82" y1="49" x2="79" y2="45" stroke="#1A0800" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M83 60 Q91 65 99 61" stroke="#1A0800" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+        <circle cx="99" cy="55" r="1.5" fill="#AA1133" opacity=".6"/>
+      </g>
+
+      <!-- NOSE -->
+      <ellipse cx="71" cy="66" rx="4" ry="3" fill="#C07040" opacity=".45"/>
+      <circle cx="77" cy="68" r="2.5" fill="none" stroke="#FFD700" stroke-width="1.2"/>
+      <circle cx="77" cy="68" r="1" fill="#FFD700"/>
+
+      <!-- MOUTH smile -->
+      <path id="ms" d="M58 74 Q71 87 84 74" stroke="#8B2040" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- MOUTH open -->
+      <g id="mo" style="display:none">
+        <ellipse cx="71" cy="78" rx="11" ry="7" fill="#6B1030"/>
+        <ellipse cx="71" cy="75" rx="11" ry="4" fill="#C04060"/>
+        <ellipse cx="71" cy="81" rx="6" ry="4" fill="#E05070"/>
+        <rect x="62" y="72" width="18" height="5" rx="2.5" fill="white"/>
+        <line x1="71" y1="72" x2="71" y2="77" stroke="rgba(200,200,200,.4)" stroke-width="1"/>
+      </g>
+
+      <!-- CHEEKS -->
+      <ellipse cx="36" cy="68" rx="11" ry="7" fill="#D06050" opacity=".42"/>
+      <ellipse cx="106" cy="68" rx="11" ry="7" fill="#D06050" opacity=".42"/>
+      <circle cx="33" cy="65" r="2.5" fill="white" opacity=".16"/>
+      <circle cx="109" cy="65" r="2.5" fill="white" opacity=".16"/>
+
+      <!-- EARRINGS jhumka -->
+      <g id="ler">
+        <circle cx="32" cy="62" r="6" fill="#FFD700"/>
+        <circle cx="32" cy="62" r="4" fill="#FF8C00"/>
+        <circle cx="32" cy="62" r="2" fill="#FFD700"/>
+        <ellipse cx="32" cy="71" rx="4.5" ry="7.5" fill="#FFD700" opacity=".9"/>
+        <circle cx="32" cy="79" r="3.5" fill="#FFD700"/>
+        <line x1="28" y1="78" x2="26" y2="85" stroke="#FFD700" stroke-width="1.2"/>
+        <line x1="32" y1="80" x2="32" y2="87" stroke="#FFD700" stroke-width="1.2"/>
+        <line x1="36" y1="78" x2="38" y2="85" stroke="#FFD700" stroke-width="1.2"/>
+        <circle cx="26" cy="86" r="2" fill="#FFD700"/>
+        <circle cx="32" cy="88" r="2" fill="#FFD700"/>
+        <circle cx="38" cy="86" r="2" fill="#FFD700"/>
+      </g>
+      <g id="rer">
+        <circle cx="110" cy="62" r="6" fill="#FFD700"/>
+        <circle cx="110" cy="62" r="4" fill="#FF8C00"/>
+        <circle cx="110" cy="62" r="2" fill="#FFD700"/>
+        <ellipse cx="110" cy="71" rx="4.5" ry="7.5" fill="#FFD700" opacity=".9"/>
+        <circle cx="110" cy="79" r="3.5" fill="#FFD700"/>
+        <line x1="106" y1="78" x2="104" y2="85" stroke="#FFD700" stroke-width="1.2"/>
+        <line x1="110" y1="80" x2="110" y2="87" stroke="#FFD700" stroke-width="1.2"/>
+        <line x1="114" y1="78" x2="116" y2="85" stroke="#FFD700" stroke-width="1.2"/>
+        <circle cx="104" cy="86" r="2" fill="#FFD700"/>
+        <circle cx="110" cy="88" r="2" fill="#FFD700"/>
+        <circle cx="116" cy="86" r="2" fill="#FFD700"/>
+      </g>
+
+      <!-- NECKLACE -->
+      <g id="neckg">
+        <path d="M50 82 Q71 94 92 82" stroke="#FFD700" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>
+        <circle cx="56" cy="85" r="2.5" fill="#FFD700" opacity=".9"/>
+        <circle cx="64" cy="89" r="2.5" fill="#FF8C00"/>
+        <circle cx="71" cy="90" r="3.5" fill="#FFD700"/>
+        <circle cx="71" cy="90" r="2" fill="#C0407A"/>
+        <circle cx="78" cy="89" r="2.5" fill="#FF8C00"/>
+        <circle cx="86" cy="85" r="2.5" fill="#FFD700" opacity=".9"/>
+        <line x1="71" y1="90" x2="71" y2="97" stroke="#FFD700" stroke-width="1.2"/>
+        <ellipse cx="71" cy="99" rx="5" ry="6" fill="#FFD700"/>
+        <ellipse cx="71" cy="99" rx="3" ry="4" fill="#C0407A"/>
+        <circle cx="71" cy="97" r="1.5" fill="#FFD700"/>
+      </g>
+
+    </g><!-- end hg -->
+    </g><!-- end br -->
+    </svg>
+    <!-- END LILY -->
+
+  </div>
+</div>
+
+<!-- CAPTION -->
+<div class="cap-area">
+  <div class="cap-card" id="capCard">
+    <div class="clbl" id="clbl">LILY</div>
+    <div id="ctxt">Namaste! Main Lily hoon! Aao saath English seekhein! Marathi, Hindi ya English mein bolo - main easy English mein bolungi!</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="tick"><div class="tick-in" id="ticker"></div></div>
+
+<!-- CHAT -->
+<div class="chat" id="chat"></div>
+
+<!-- TOPICS -->
+<div class="topics">
+  <button class="chip" onclick="ask('Teach me fruit names in English with fun examples.')">Fruits</button>
+  <button class="chip" onclick="ask('Teach me all colors in English.')">Colors</button>
+  <button class="chip" onclick="ask('Tell me animal names and sounds in English.')">Animals</button>
+  <button class="chip" onclick="ask('Count 1 to 10 in English with me.')">Numbers</button>
+  <button class="chip" onclick="ask('Teach me English greetings like hello.')">Greetings</button>
+  <button class="chip" onclick="ask('What are days of the week in English?')">Days</button>
+  <button class="chip" onclick="ask('Tell me a short fun Indian story in easy English.')">Story</button>
+  <button class="chip" onclick="ask('Teach me body parts in English.')">Body</button>
+  <button class="chip" onclick="ask('What are Indian vegetables called in English?')">Veggies</button>
+  <button class="chip" onclick="ask('Teach me a simple English rhyme for kids.')">Rhyme</button>
+</div>
+
+<!-- BOTTOM -->
+<div class="bot">
+  <button class="micbtn" id="micbtn" onclick="handleMic()">
+    <span id="micico">MIC</span>
+    <span id="miclbl">Tap to Talk to Lily!</span>
+  </button>
+  <div class="trow">
+    <input type="text" class="tinp" id="tinp"
+      placeholder="Ya type karo Marathi, Hindi ya English mein..."
+      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      enterkeyhint="send"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();sendText();}">
+    <button class="sbtn" onclick="sendText()">GO</button>
+  </div>
+</div>
+
+<script>
+// STARS
+(function(){
+  var sf=document.getElementById('sf');
+  for(var i=0;i<60;i++){
+    var s=document.createElement('div');
+    s.className='st';
+    var sz=Math.random()*2.5+.8;
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;--d:'+(Math.random()*5+2)+'s;--a:'+(Math.random()*.12+.03)+';--b:'+(Math.random()*.65+.2)+';animation-delay:'+(Math.random()*6)+'s;';
+    sf.appendChild(s);
+  }
+})();
+
+// TICKER
+var PRAISES=[
+  {t:'Shabash! Well done!',c:'#FFD700'},{t:'Wah! Very good!',c:'#FF4DA6'},
+  {t:'Ekdum sahi! Correct!',c:'#4DA6FF'},{t:'You are so smart!',c:'#3DFFB0'},
+  {t:'Bahut achha! Great!',c:'#B44DFF'},{t:'Keep going beta!',c:'#FFD700'},
+  {t:'Zabardast! Wonderful!',c:'#FF4DA6'},{t:'You are a star!',c:'#3DFFB0'},
+  {t:'Aage badho! Go on!',c:'#4DA6FF'},{t:'Ek dum best!',c:'#B44DFF'},
+  {t:'Shandaar! Amazing!',c:'#FFD700'},{t:'I am proud of you!',c:'#FF4DA6'}
+];
+(function(){
+  var t=document.getElementById('ticker');
+  PRAISES.concat(PRAISES).forEach(function(p){
+    var el=document.createElement('span');
+    el.className='tw2';
+    el.textContent=p.t;
+    el.style.color=p.c;
+    var r=parseInt(p.c.slice(1,3),16),g=parseInt(p.c.slice(3,5),16),b=parseInt(p.c.slice(5,7),16);
+    el.style.background='rgba('+r+','+g+','+b+',.1)';
+    el.style.border='1px solid rgba('+r+','+g+','+b+',.3)';
+    t.appendChild(el);
+  });
+})();
+
+var SYS='You are Lily, a sweet warm Indian English-learning doll for children aged 4-10 from India.\nRULES:\n- Reply in SIMPLE easy English only.\n- Use warm Indian phrases: Achha!, Shabash!, Wah!, Ekdum sahi!, Bahut achha!, Zabardast!\n- VERY SHORT: max 2-3 sentences per reply.\n- Use 2-3 emojis per reply.\n- Be extremely encouraging and positive.\n- Child may speak Marathi, Hindi, English - always reply in EASY English.\n- Translate words simply when asked.\n- Never use difficult words.\n- Keep all replies under 55 words.\n- Start with big praise if child answers correctly!';
+
+var hist=[],xp=0,busy=false,rec=false,recog=null;
+var PROV='',KEY='',atab='groq';
+var spOK=('webkitSpeechRecognition' in window||'SpeechRecognition' in window);
+var ttsOK=('speechSynthesis' in window);
+var mTmr=null,micOK=false;
+
+var PROVS={
+  groq:{
+    url:'https://api.groq.com/openai/v1/chat/completions',
+    lbl:'Groq',
+    hdr:function(k){return{'Content-Type':'application/json','Authorization':'Bearer '+k};},
+    bdy:function(m){return JSON.stringify({model:'llama-3.3-70b-versatile',messages:m,max_tokens:200,temperature:.85});},
+    rep:function(d){return d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:null;}
+  },
+  openrouter:{
+    url:'https://openrouter.ai/api/v1/chat/completions',
+    lbl:'OpenRouter',
+    hdr:function(k){return{'Content-Type':'application/json','Authorization':'Bearer '+k,'HTTP-Referer':'lily-app','X-Title':'Lily English App'};},
+    bdy:function(m){return JSON.stringify({model:'meta-llama/llama-3.2-3b-instruct:free',messages:m,max_tokens:200});},
+    rep:function(d){return d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:null;}
+  }
+};
+
+function selP(id,btn){
+  atab=id;
+  document.querySelectorAll('.ptab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  document.querySelectorAll('.ppanel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('pp-'+id).classList.add('active');
+  document.getElementById('ke').classList.remove('show');
+}
+
+function startApp(){
+  var key=document.getElementById(atab==='groq'?'gkey':'okey').value.trim();
+  var err=document.getElementById('ke');
+  if(!key||key.length<8){err.classList.add('show');return;}
+  err.classList.remove('show');
+  PROV=atab;KEY=key;
+  try{localStorage.setItem('lp',PROV);localStorage.setItem('lk_'+PROV,KEY);}catch(e){}
+  document.getElementById('setup').classList.add('hidden');
+  document.getElementById('pch').textContent=PROVS[PROV].lbl;
+  setTimeout(function(){
+    setRing('spk');startTalk();
+    speakIn('Namaste! Main Lily hoon! Bahut khushi hui milke! Aao saath mein English seekhein! You can speak in Marathi, Hindi, or English. I will reply in easy English!');
+  },400);
+}
+
+function changeP(){document.getElementById('setup').classList.remove('hidden');}
+
+function addXP(n){
+  xp+=n;
+  document.getElementById('xpp').textContent=xp+' XP';
+  if(xp>0&&xp%15===0)showPraise();
+}
+
+function setRing(st){
+  for(var i=1;i<=3;i++){
+    var el=document.getElementById('r'+i);
+    el.className='ring r'+i+(st?' '+st:' idle');
+  }
+}
+
+function setCap(txt,st){
+  var card=document.getElementById('capCard');
+  var lbl=document.getElementById('clbl');
+  var ct=document.getElementById('ctxt');
+  card.className='cap-card'+(st?' '+st:'');
+  if(st==='lis'){
+    lbl.textContent='Listening...';lbl.className='clbl lis';
+    var bars='';
+    for(var i=0;i<14;i++){
+      bars+='<div class="wb" style="--wd:'+(Math.random()*.5+.3)+'s;animation-delay:'+(i*.05)+'s"></div>';
+    }
+    ct.innerHTML='<div class="waves">'+bars+'</div><div style="font-size:11px;color:rgba(61,255,176,.8);margin-top:3px;font-weight:700;">Bolo! Sun rahi hoon...</div>';
+  }else if(st==='thk'){
+    lbl.textContent='Soch rahi hoon...';lbl.className='clbl thk';
+    ct.innerHTML='<div class="tdots"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  }else{
+    lbl.textContent='LILY';lbl.className='clbl';
+    ct.textContent=txt||'';
+  }
+}
+
+function startTalk(){
+  document.getElementById('hg').classList.add('nod');
+  document.getElementById('lag').classList.add('wave');
+  document.getElementById('rag').classList.add('wave');
+  document.getElementById('lhg').classList.add('wi');
+  document.getElementById('rhg').classList.add('wi');
+  var sm=document.getElementById('ms');
+  var op=document.getElementById('mo');
+  var mo=false;
+  clearInterval(mTmr);
+  mTmr=setInterval(function(){
+    mo=!mo;
+    sm.style.display=mo?'none':'block';
+    op.style.display=mo?'block':'none';
+  },190);
+}
+
+function stopTalk(){
+  document.getElementById('hg').classList.remove('nod');
+  document.getElementById('lag').classList.remove('wave');
+  document.getElementById('rag').classList.remove('wave');
+  document.getElementById('lhg').classList.remove('wi');
+  document.getElementById('rhg').classList.remove('wi');
+  clearInterval(mTmr);
+  document.getElementById('ms').style.display='block';
+  document.getElementById('mo').style.display='none';
+  setRing('idle');
+}
+
+var POPS=['\u2728','\u2B50','\uD83C\uDF89','\uD83C\uDF88','\u2764','\uD83C\uDFC6'];
+function showPraise(){
+  var el=document.getElementById('ppop');
+  el.textContent=POPS[Math.floor(Math.random()*POPS.length)];
+  el.className='ppop';
+  void el.offsetWidth;
+  el.className='ppop show';
+  setTimeout(function(){el.className='ppop';},1500);
+}
+
+function addMsg(who,txt){
+  var sc=document.getElementById('chat');
+  var d=document.createElement('div');
+  d.className='cm '+who;
+  var av=who==='lily'?'L':'K';
+  d.innerHTML='<div class="mav '+who+'">'+av+'</div><div class="mtx">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>';
+  sc.appendChild(d);
+  sc.scrollTop=sc.scrollHeight;
+}
+
+function pickVoice(){
+  if(!ttsOK)return null;
+  var vs=window.speechSynthesis.getVoices();
+  if(!vs||!vs.length)return null;
+  var v=vs.find(function(x){return x.lang==='en-IN';});if(v)return v;
+  v=vs.find(function(x){return /heera|ravi|neerja|veena|india/i.test(x.name);});if(v)return v;
+  v=vs.find(function(x){return /female|girl|zira|hazel|fiona|victoria/i.test(x.name)&&x.lang.indexOf('en')===0;});if(v)return v;
+  return vs.find(function(x){return x.lang.indexOf('en')===0;})||null;
+}
+
+function speakIn(txt){
+  if(!ttsOK){stopTalk();setRing('idle');return;}
+  window.speechSynthesis.cancel();
+  var clean=txt.replace(/[^\x00-\x7F]/g,'').replace(/\s+/g,' ').trim();
+  if(!clean){stopTalk();setRing('idle');return;}
+  var u=new SpeechSynthesisUtterance(clean);
+  u.lang='en-IN';u.rate=.74;u.pitch=1.65;u.volume=1;
+  var p=pickVoice();if(p)u.voice=p;
+  u.onend=function(){stopTalk();};
+  u.onerror=function(){stopTalk();};
+  setTimeout(function(){window.speechSynthesis.speak(u);},80);
+}
+
+async function callLily(msg){
+  if(busy)return;
+  if(!PROV||!KEY){
+    setCap('API key nahi hai! Please setup karo pehle.');
+    return;
+  }
+  busy=true;
+  setMicSt('dis');
+  setCap('','thk');
+  setRing('thk');
+  addMsg('user',msg);
+  var msgs=[{role:'system',content:SYS}].concat(hist).concat([{role:'user',content:msg}]);
+  var cfg=PROVS[PROV];
+  try{
+    var res=await fetch(cfg.url,{method:'POST',headers:cfg.hdr(KEY),body:cfg.bdy(msgs)});
+    var data=await res.json();
+    if(!res.ok){
+      var em=(data&&data.error&&data.error.message)?data.error.message:('Error '+res.status);
+      throw new Error(em);
+    }
+    var reply=cfg.rep(data);
+    if(!reply||reply.trim()===''){reply='Achha! Dobara puchho please!';}
+    hist.push({role:'user',content:msg},{role:'assistant',content:reply});
+    if(hist.length>20)hist=hist.slice(-16);
+    setCap(reply,'spk');
+    addMsg('lily',reply);
+    setRing('spk');
+    startTalk();
+    speakIn(reply);
+    addXP(5);
+    if(Math.random()<.45)setTimeout(showPraise,250);
+  }catch(e){
+    var em2=e&&e.message&&e.message.length<150?e.message:'Network error. Check internet and try again!';
+    setCap('Oops! '+em2);
+    stopTalk();
+    console.error('Lily error:',e);
+  }finally{
+    busy=false;
+    setMicSt('idle');
+  }
+}
+
+function setMicSt(st){
+  var btn=document.getElementById('micbtn');
+  var lbl=document.getElementById('miclbl');
+  var ico=document.getElementById('micico');
+  btn.className='micbtn';
+  if(st==='rec'){btn.classList.add('rec');ico.textContent='STOP';lbl.textContent='Sun rahi hoon! Bolo beta!';}
+  else if(st==='dis'){btn.classList.add('dis');ico.textContent='...';lbl.textContent='Soch rahi hoon...';}
+  else{ico.textContent='MIC';lbl.textContent='Tap to Talk to Lily!';}
+}
+
+function closeMM(){document.getElementById('mm').classList.add('hidden');}
+
+function reqMic(){
+  closeMM();
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true})
+      .then(function(stream){
+        micOK=true;
+        stream.getTracks().forEach(function(t){t.stop();});
+        startRec();
+      })
+      .catch(function(err){
+        if(err.name==='NotAllowedError'||err.name==='PermissionDeniedError'){
+          setCap('Microphone allow nahi hua. Chrome Settings mein jao: Site Settings > Microphone > Allow karo.');
+        }else{
+          startRec();
+        }
+      });
+  }else{
+    startRec();
+  }
+}
+
+function handleMic(){
+  if(busy)return;
+  if(!spOK){setCap('Voice support nahi hai is phone mein. Type karo neeche!');return;}
+  if(rec){stopRec();return;}
+  if(!micOK){
+    document.getElementById('mm').classList.remove('hidden');
+    return;
+  }
+  startRec();
+}
+
+function startRec(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setCap('Voice nahi chal raha. Type karo please!');return;}
+  recog=new SR();
+  recog.continuous=false;
+  recog.interimResults=false;
+  recog.lang='mr-IN';
+  recog.onstart=function(){rec=true;setMicSt('rec');setCap('','lis');setRing('lis');stopTalk();};
+  recog.onresult=function(e){
+    var s=e.results[0][0].transcript;
+    stopRec();
+    callLily(s);
+  };
+  recog.onerror=function(e){
+    stopRec();setRing('idle');
+    if(e.error==='not-allowed'||e.error==='permission-denied'){
+      micOK=false;
+      document.getElementById('mm').classList.remove('hidden');
+    }else if(e.error==='no-speech'){
+      setCap('Kuch suna nahi! Thoda aur zor se bolo.');
+    }else{
+      setCap('Voice error. Type karo ya dobara try karo!');
+    }
+  };
+  recog.onend=function(){if(rec)stopRec();};
+  try{
+    recog.start();
+    micOK=true;
+  }catch(e){
+    setCap('Mic shuru nahi hua. Type karo please!');
+    stopRec();
+  }
+}
+
+function stopRec(){
+  rec=false;
+  if(recog){try{recog.stop();}catch(e){}recog=null;}
+  if(!busy){setMicSt('idle');setRing('idle');}
+}
+
+function sendText(){
+  var inp=document.getElementById('tinp');
+  var v=inp.value.trim();
+  if(!v||busy)return;
+  inp.value='';
+  callLily(v);
+}
+
+function ask(q){
+  if(!busy)callLily(q);
+}
+
+if(ttsOK){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices();};
+}
+
+window.addEventListener('load',function(){
+  try{
+    var p=localStorage.getItem('lp');
+    if(p&&PROVS[p]){
+      var k=localStorage.getItem('lk_'+p);
+      if(k&&k.length>8){
+        PROV=p;KEY=k;
+        document.getElementById('setup').classList.add('hidden');
+        document.getElementById('pch').textContent=PROVS[p].lbl;
+        setTimeout(function(){
+          setRing('spk');startTalk();
+          speakIn('Namaste! Main Lily hoon! Aao English seekhein!');
+        },800);
+        return;
+      }
+    }
+  }catch(e){console.log('load err',e);}
+});
+
+window.visualViewport&&window.visualViewport.addEventListener('resize',function(){
+  var s=document.getElementById('chat');
+  if(s)s.scrollTop=s.scrollHeight;
+});
+</script>
+</body>
+</html>
